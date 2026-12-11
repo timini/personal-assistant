@@ -66,10 +66,14 @@ def cmd_alerts(args):
     from pa_core.context import unlabelled_hr_alerts
     from pa_core.daily_log import get_events
     end = date.fromisoformat(args.to or _today())
+    days = [(end - timedelta(days=offset)).isoformat() for offset in range(args.days - 1, -1, -1)]
+    last_log = max(end, date.fromisoformat(_today()))
+    log_days = [(last_log - timedelta(days=o)).isoformat()
+                for o in range((last_log - date.fromisoformat(days[0])).days, -1, -1)]
+    logged = [e for d in log_days for e in get_events(d)]
     alerts = []
-    for offset in range(args.days - 1, -1, -1):
-        day = (end - timedelta(days=offset)).isoformat()
-        alerts += unlabelled_hr_alerts(get_health(day).get("abnormal_hr") or [], get_events(day))
+    for day in days:
+        alerts += unlabelled_hr_alerts(get_health(day).get("abnormal_hr") or [], logged)
     if args.json:
         print(json.dumps(alerts, indent=2, default=str))
         return
