@@ -165,6 +165,16 @@ def cmd_memory(args):
         elif args.memory_command == "import-claude":
             from pathlib import Path
             print(f"Imported {memory.import_claude_memory(Path(args.path))} entries")
+        elif args.memory_command == "backup":
+            from pathlib import Path
+            from pa_core import memory_backup
+            try:
+                lines = memory_backup.run(Path(args.snapshot_dir) if args.snapshot_dir else None,
+                                          drive=not args.no_drive, keep=args.keep)
+            except Exception as exc:
+                print(f"Memory backup failed: {exc}", file=sys.stderr)
+                raise SystemExit(1)
+            print("\n".join(lines))
     except (KeyError, ValueError) as exc:
         print(str(exc).strip("'\""), file=sys.stderr)
         raise SystemExit(1)
@@ -302,6 +312,10 @@ def main():
     msub.add_parser("lint", help="Find stale loops and near-duplicate entries")
     mi = msub.add_parser("import-claude", help="Import a Claude Code memory directory")
     mi.add_argument("path")
+    mb = msub.add_parser("backup", help="Write the off-repo brief snapshot and upload a zip of the store to Drive")
+    mb.add_argument("--no-drive", action="store_true", help="Only write the local snapshot")
+    mb.add_argument("--snapshot-dir", help="Folder for the snapshot (default: Claude auto-memory for this repo)")
+    mb.add_argument("--keep", type=int, default=14, help="Drive copies to keep (default 14)")
 
     # log
     lp = sub.add_parser("log", help="Log an event to today's daily log")
