@@ -18,7 +18,7 @@ Goal: an empty inbox, and only real work in the task list. Turning mail into tas
 
 ## Outcomes
 
-1. **Archive.** Noise and anything with no action.
+1. **Archive.** Noise and anything with no action. If it comes from a marketing list, newsletter, promotion or review-request sender the user does not use, unsubscribe first (see below), then archive.
 2. **Done now.** You handled it: calendar entry added (`pa-google event add`), invite accepted, receipt filed, fact saved to memory. Then archive.
 3. **Update an existing task.** Search first (`uv run pa-notion tasks list --open --search "<words>"`). Add the facts and the Gmail link with `uv run pa-notion tasks update <id> --append-notes "..."`, adjust `--due` if needed, then archive.
 4. **Digest.** Worth knowing, nothing to do. Mention it in the summary, then archive.
@@ -42,6 +42,16 @@ Never create a task for:
 Limits: at most three new tasks per pass without asking. If more seem needed, list them in the summary and let the user pick. Group related items into one task with sub-points.
 
 Before archiving anything with a date or event, make sure it is on the right calendar (`uv run pa-google calendar --days 30` to check, `pa-google event add` to add). Include the Gmail link in task notes: `https://mail.google.com/mail/u/0/#all/<message-id>`.
+
+## Unsubscribe from junk mailers
+
+Each pass should leave less mail for the next one. For every junk mailer in the pass:
+
+1. Use the `List-Unsubscribe` header first. When `List-Unsubscribe-Post: List-Unsubscribe=One-Click` is present, POST `List-Unsubscribe=One-Click` to its https URL. Read the header with `gws gmail users messages get` and `format: metadata`.
+2. Otherwise open the unsubscribe link in the email footer with the harness browser and choose the opt-out that stops marketing only. Never sign in, enter personal data or accept new terms to unsubscribe; list those in the summary for the user.
+3. Archive the thread, and list the unsubscribes in the summary and journal line.
+
+Never unsubscribe from receipts, orders, deliveries, school, banks, accounts, security alerts, services the user pays for, or anything from a real person. Check memory for senders the user wants to keep or wants asked about first. When unsure, ask in the summary rather than unsubscribing.
 
 ## School newsletters
 
