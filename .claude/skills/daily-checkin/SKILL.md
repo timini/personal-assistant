@@ -12,7 +12,7 @@ Check in once a day. If the memory brief says it has not happened, ask at a natu
 1. `uv run pa-core checkin`. It prints the date, memory brief, calendar, inbox, tasks, health and a morning prompt. Note what today's log already holds (mood, meals, medication, habits) and do not ask for it again.
 2. Triage the inbox now with the `email-triage` skill, unless the brief says it is done today. This is not optional: it is the PA's most basic daily job. Anything urgent it finds (a delivery today, a payment or card problem, a deadline) goes at the top of the day plan.
 3. Ask what is urgent.
-4. Show today's schedule. Flag appointments that need action or travel: time, place, what to bring.
+4. Show today's schedule. Read the work calendar from Outlook web in the browser every morning (the Google work mirror misses most meetings); if it asks for a passkey, ask the user to sign in. Flag clashes between work meetings and family or personal events, and appointments that need action or travel: time, place, what to bring.
 5. Ask how they are and log it: `uv run pa-core log wellness check_in "<summary>" --details '<json>'`. Read sleep from `uv run pa-health day`; do not ask about it.
 6. Run `uv run pa-health alerts` and ask about each unexplained HR alert. Log each answer as the command shows.
 7. Exercise, with the `personal-trainer` skill: close yesterday's open plans (the brief's Exercise line lists them), then propose one concrete session and an alternative from today's calendar, get a commitment and record it with `uv run pa-health workout plan`.
