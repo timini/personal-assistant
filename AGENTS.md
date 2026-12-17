@@ -62,6 +62,7 @@ Rules:
 - Notion is still the source of truth for tasks. Memory holds context about the user; tasks hold work to do.
 - The daily event log (`pa-core log`, `activity/daily/`) is for structured metrics only: wellness check-ins, habits, HR context. Briefings read it.
 - Exercise sessions go in the training log (`pa-health workout`, `activity/training/`), not the daily log.
+- **Backup and fallback.** `pa-core memory backup` writes `pa-brief-snapshot.md` to this repo's Claude Code auto-memory folder (`~/.claude/projects/<repo-path>/memory/`, outside the repo) and uploads a zip of the store to a private Drive folder, keeping the newest 14. A hand-kept `core-sheet.md` sits beside the snapshot. If the repo cannot be read, say so at once and answer only from those two files.
 
 ## Operating principles
 

@@ -68,6 +68,19 @@ def test_alerts_lists_only_unexplained(capsys):
     assert "14:00" not in out
 
 
+def test_alerts_answered_on_a_later_day_are_explained(capsys):
+    alert = {"date": "2026-10-18", "time": "19:44", "bpm": 111, "threshold": 100}
+    days = {"2026-10-18": [alert], "2026-10-19": [], "2026-10-20": []}
+    logs = {"2026-10-20": [{"category": "wellness", "action": "hr_context",
+                            "details": {"date": "2026-10-18", "time": "19:44"}}]}
+    with patch("pa_health.cli.get_health",
+               side_effect=lambda d: {**EMPTY, "date": d, "ok": True, "abnormal_hr": days[d]}), \
+         patch("pa_health.cli._today", return_value="2026-10-20"), \
+         patch("pa_core.daily_log.get_events", side_effect=lambda d: logs.get(d, [])):
+        out = _run(["alerts", "--days", "3"], capsys)
+    assert "No unexplained HR alerts." in out
+
+
 def test_alerts_json_and_empty(capsys):
     with patch("pa_health.cli.get_health", return_value={**EMPTY, "date": "d"}), \
          patch("pa_health.cli._today", return_value="2026-10-20"), \

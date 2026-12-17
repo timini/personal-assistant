@@ -26,6 +26,7 @@ Run `uv run pa-core memory brief` (or `uv run pa-core checkin` for a daily sessi
   - `aggregate_weeks(rows)` — buckets tasks into Monday-start weeks
   - Closed dates are **inferred** from last-edited time (Notion does not record status-change time), so recent closure counts can run high. The rendered report says so; don't present them as exact.
 - `memory.py` — Shared assistant memory (see below)
+- `memory_backup.py`: `pa-core memory backup`; off-repo brief snapshot in the Claude auto-memory folder and a zip of the store on Drive (folder id cached in `private/memory-backup.json`)
 - `prompts.py` — Deterministic morning and evening prompt text used by `checkin`
 - `cli.py`: CLI entry point: `setup`, `checkin`, `context`, `briefing`, `memory`, `log`, `now`, `report`. `checkin` and `briefing` back up to Drive at most once a day (`last_backup` in `activity/.state.json`).
 - `training.py`: the structured training log at `activity/training/sessions.jsonl` (`$PA_TRAINING_FILE` overrides it; tests point it at a temp dir). `plan()`, `log()` (closes that day's matching or untyped plan), `update()`, `sync_activities()` (Garmin import, idempotent on `garmin_id`, never ticks habits), `exercise_history()`, `week_summary()`, `brief_line()`. A session for today marked done ticks the Exercise habit once. The `pa-health workout` CLI wraps it.
